@@ -508,6 +508,10 @@ section[id] {
     max-width: 640px;
 }
 
+.section-heading-wide {
+    max-width: none;
+}
+
 .section-heading h3 {
     font-size: 30px;
     font-weight: 600;
