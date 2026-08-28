@@ -220,13 +220,98 @@ button:focus-visible,
 }
 
 /* -----------------------------------------------------
+   Fixed top group (header + announcement bar)
+   Only .top-fixed-group is position:fixed; .header and .announcement-bar
+   stack inside it in normal flow, so they can never end up out of sync
+   or overlapping - there's nothing to keep two independently fixed
+   elements coordinated. --announcement-h (measured at runtime, since
+   the bar's height varies with font-loading/viewport) is only needed
+   so .welcome-hero can reserve the right amount of top padding below
+   the whole fixed group.
+------------------------------------------------------ */
+:root {
+    --announcement-h: 0px;
+}
+
+.top-fixed-group {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+}
+
+.top-fixed-group .header {
+    position: static;
+    width: auto;
+}
+
+.announcement-bar {
+    position: static;
+    background: var(--accent-strong);
+    color: #fff;
+}
+
+.announcement-bar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    padding: 10px 32px;
+    font-size: 14px;
+    text-align: center;
+}
+
+.announcement-bar-badge {
+    display: inline-flex;
+    align-items: center;
+    font-family: var(--font-display);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent-strong);
+    background: #fff;
+    border-radius: 999px;
+    padding: 3px 10px;
+}
+
+.announcement-bar-text strong {
+    font-weight: 700;
+}
+
+.announcement-bar-old {
+    text-decoration: line-through;
+    opacity: 0.7;
+}
+
+.announcement-bar-link {
+    color: #fff !important;
+    font-weight: 600;
+    text-decoration: underline !important;
+    white-space: nowrap;
+}
+
+.announcement-bar-link:hover {
+    color: var(--accent-tint) !important;
+}
+
+@media (max-width: 600px) {
+    .announcement-bar-inner { padding: 10px 20px; font-size: 13px; }
+}
+
+/* -----------------------------------------------------
    Hero
 ------------------------------------------------------ */
 .welcome-hero {
     position: relative;
     background: linear-gradient(180deg, var(--surface-sunken) 0%, var(--surface) 100%);
     margin-top: 0;
-    padding-top: 132px;
+    /* 59px breathing room below the fixed group (whose live height is
+       --announcement-h); previously a flat 132px that assumed a ~73px
+       header and no announcement bar. */
+    padding-top: calc(59px + var(--announcement-h));
     padding-bottom: 48px;
     overflow: hidden;
 }
@@ -428,14 +513,17 @@ button:focus-visible,
    Section rhythm
 ------------------------------------------------------ */
 section[id] {
-    scroll-margin-top: 88px;
+    /* 32px clearance below the fixed group (live height --announcement-h)
+       so a jumped-to heading isn't flush against the bar; previously a
+       flat 88px sized only for the header. */
+    scroll-margin-top: calc(32px + var(--announcement-h));
 }
 
 /* in-page targets that aren't a whole section, e.g. #important-dates linked
    from Call for Reviewers, need the same offset so the sticky nav doesn't
    cover them on jump */
 #important-dates {
-    scroll-margin-top: 88px;
+    scroll-margin-top: calc(32px + var(--announcement-h));
 }
 
 .section-band {
@@ -483,7 +571,11 @@ section[id] {
 
     .section-split-heading {
         position: sticky;
-        top: 110px;
+        /* clear the fixed top group (live height --announcement-h) plus 24px;
+           was a flat 110px that assumed a ~73px header and no announcement
+           bar, so on wide/high-res screens the bar - taller when its text
+           wraps - slid over this sticky heading */
+        top: calc(24px + var(--announcement-h));
         margin-bottom: 0;
         max-width: none;
     }
@@ -771,6 +863,15 @@ section[id] {
     font-size: 15px;
 }
 
+.dates-table-wrap .table td:first-child {
+    width: 38%;
+}
+
+.dates-table-wrap .deadline-date-old,
+.dates-table-wrap .deadline-event-date {
+    white-space: nowrap;
+}
+
 .dates-table-wrap .table tbody tr:nth-of-type(odd) {
     background-color: var(--surface-sunken) !important;
 }
@@ -795,6 +896,14 @@ section[id] {
 .deadline-passed .deadline-event-date {
     text-decoration: line-through;
     color: var(--ink-soft);
+}
+
+.deadline-date-old {
+    text-decoration: line-through;
+    color: var(--ink-soft);
+    font-weight: 400;
+    opacity: 0.7;
+    margin-right: 4px;
 }
 
 /* -----------------------------------------------------
@@ -1000,7 +1109,9 @@ section[id] {
 }
 
 @media (max-width: 768px) {
-    .welcome-hero { padding-top: 112px; }
+    /* 39px breathing room below the fixed group at this width; previously
+       a flat 112px sized only for the header. */
+    .welcome-hero { padding-top: calc(39px + var(--announcement-h)); }
     .header-text h2 { font-size: 32px; }
     .section-band { padding: 56px 0; }
     .focus-list { grid-template-columns: 1fr; }

@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>XAI4Science — OG Card</title>
+
+<link rel="shortcut icon" type="image/svg+xml" href="assets/logo/neurips.svg" />
+<style>
+
+@font-face { font-family: 'Bricolage'; src: url('assets/fonts/BricolageGrotesque-Regular.woff2') format('woff2'); font-weight: 400; }
+@font-face { font-family: 'Bricolage'; src: url('assets/fonts/BricolageGrotesque-Bold.woff2') format('woff2'); font-weight: 700; }
+@font-face { font-family: 'PlexSerif'; src: url('assets/fonts/IBMPlexSerif-Regular.woff2') format('woff2'); font-weight: 400; font-style: normal; }
+@font-face { font-family: 'PlexSerif'; src: url('assets/fonts/IBMPlexSerif-Italic.woff2') format('woff2'); font-weight: 400; font-style: italic; }
+@font-face { font-family: 'PlexSerif'; src: url('assets/fonts/IBMPlexSerif-Bold.woff2') format('woff2'); font-weight: 700; font-style: normal; }
+@font-face { font-family: 'PlexMono'; src: url('assets/fonts/IBMPlexMono-Regular.woff2') format('woff2'); font-weight: 400; }
+@font-face { font-family: 'PlexMono'; src: url('assets/fonts/IBMPlexMono-Bold.woff2') format('woff2'); font-weight: 700; }
+
+:root{
+  --ink: #12192B;
+  --atmosphere: #1C4F6E;
+  --atmosphere-deep: #0C2A3D;
+  --coral: #E1592F;
+  --teal: #2F8577;
+  --cloud: #F5F7F6;
+  --panel: #E9EFEC;
+  --line: #CFDBD6;
+  --white: #FFFFFF;
+}
+*{ margin:0; padding:0; box-sizing:border-box; }
+body{
+  background:#888;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  align-items:safe center;
+  gap:18px;
+  padding:22px 0 40px;
+}
+
+/* ---- fit-to-width ----------------------------------------------------
+   The card is a fixed 1200x630 artboard. On a narrow screen it is scaled
+   as a whole rather than reflowed. Only these two wrappers scale; .canvas
+   keeps its exact box, and #card is what the export clones, so nothing
+   here reaches the PNG. --fit is set by the script below, default 1. */
+.canvas-shell{
+  width: calc(1200px * var(--fit, 1));
+  height: calc(630px * var(--fit, 1));
+}
+.canvas-frame{
+  width:1200px;
+  height:630px;
+  transform: scale(var(--fit, 1));
+  transform-origin: top left;
+}
+
+.canvas{
+  width:1200px;
+  height:630px;
+  background: var(--cloud);
+  position:relative;
+  overflow:hidden;
+  font-family:'PlexSerif', serif;
+  color: var(--ink);
+  display:flex;
+  align-items:center;
+  gap:52px;
+  padding:0 64px;
+}
+
+/* ---- left: the whole flyer, uncropped, at its true 1080:1350 (4:5)
+   aspect ratio, sized to sit within the card height with a small margin ---- */
+.flyer-thumb{
+  flex:none;
+  width:454px;                 /* 454 x 567 keeps 1080:1350 exactly */
+  height:567px;
+  border-radius:14px;
+  overflow:hidden;
+  background: var(--cloud);
+  box-shadow: 0 26px 64px -20px rgba(12,42,61,0.42),
+              0 6px 18px -8px rgba(12,42,61,0.28);
+}
+.flyer-thumb img{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
+
+/* ---- right: the text panel ---- */
+.panel{
+  flex:1 1 auto;
+  min-width:0;
+}
+.eyebrow{
+  font-family:'PlexMono', monospace;
+  font-size:21px;
+  letter-spacing:1.5px;
+  color: var(--atmosphere);
+  font-weight:700;
+  display:flex;
+  align-items:center;
+  gap:13px;
+}
+.eyebrow::before{
+  content:"";
+  display:inline-block;
+  width:13px; height:13px;
+  border-radius:50%;
+  background: var(--coral);
+}
+
+h1.title{
+  font-family:'Bricolage', sans-serif;
+  font-weight:700;
+  font-size:80px;
+  line-height:0.98;
+  color: var(--atmosphere-deep);
+  margin-top:18px;
+  letter-spacing:-2.5px;
+}
+
+.tagline{
+  font-family:'PlexSerif', serif;
+  font-size:27px;
+  color: var(--ink);
+  margin-top:24px;
+  line-height:1.42;
+  max-width:560px;
+}
+
+.meta{
+  font-family:'PlexMono', monospace;
+  font-size:21px;
+  color: var(--atmosphere-deep);
+  margin-top:30px;
+  line-height:1.75;
+}
+.meta .sep{ color: var(--line); margin:0 8px; }
+.meta .due b{ color: var(--coral); font-weight:700; }
+
+.url{
+  font-family:'PlexMono', monospace;
+  font-size:23px;
+  font-weight:700;
+  color: var(--teal);
+  margin-top:34px;
+  padding-left:18px;
+  border-left:5px solid var(--teal);
+}
+
+/* ---- export controls: live outside .canvas, never part of the export ---- */
+.export-bar{
+  width: calc(1200px * var(--fit, 1));
+  max-width:100%;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:flex-end;
+  align-items:center;
+  gap:10px;
+}
+.export-bar .back-link{
+  font-family:'PlexMono', monospace;
+  font-size:16px;
+  font-weight:700;
+  color: var(--white);
+  text-decoration:none;
+  opacity:0.85;
+  padding:11px 0;
+  margin-right:auto;
+}
+.export-bar .back-link:hover{ opacity:1; color: var(--coral); }
+.export-bar button{
+  font-family:'PlexMono', monospace;
+  font-size:14px;
+  font-weight:700;
+  letter-spacing:0.4px;
+  color: var(--white);
+  background: var(--atmosphere-deep);
+  border:1.5pt solid var(--atmosphere-deep);
+  border-radius:100px;
+  padding:11px 22px;
+  cursor:pointer;
+}
+.export-bar button:hover{ background: var(--coral); border-color: var(--coral); }
+.export-bar button[disabled]{ opacity:0.55; cursor:progress; }
+.export-bar .status{
+  font-family:'PlexMono', monospace;
+  font-size:13px;
+  color: var(--white);
+  opacity:0.85;
+}
+.export-bar .status:empty{ display:none; }
+
+@media screen and (max-width: 1000px){
+  body{ padding-left:12px; padding-right:12px; }
+}
+
+/* ?export in the URL strips the chrome so a headless screenshot at
+   1200x630 lands exactly on the artboard. Screen-only styling never
+   reaches the in-page PNG export, which clones #card directly. */
+body.export-mode{ padding:0; gap:0; background:var(--cloud); }
+body.export-mode .export-bar{ display:none; }
+
+</style>
+</head>
+<body>
+
+<div class="export-bar">
+  <a class="back-link" href="index.html">&larr; Back to XAI4Science website</a>
+  <span class="status" id="export-status"></span>
+  <button id="btn-png" type="button">Download PNG (1200&times;630)</button>
+</div>
+
+<div class="canvas-shell">
+<div class="canvas-frame">
+<div class="canvas" id="card">
+
+  <div class="flyer-thumb">
+    <img src="assets/images/flyer.png" alt="XAI4Science flyer">
+  </div>
+
+  <div class="panel">
+    <div class="eyebrow">NeurIPS 2026 Workshop</div>
+    <h1 class="title">XAI4Science</h1>
+    <div class="tagline">Knowledge Discovery and Trust through Interpretable Foundation Models</div>
+    <div class="meta">
+      Sydney <span class="sep">&middot;</span> Dec 11/12, 2026<br>
+      <span class="due">Submissions due <b>Sep 5, 2026</b></span>
+    </div>
+    <div class="url">xai4science.github.io</div>
+  </div>
+
+</div>
+</div>
+</div>
+
+<script>
+// Scale the fixed artboard down to whatever width the screen actually has.
+// Writes --fit on <html> only; #card is untouched, so the export is too.
+(function(){
+  if (/[?&]export\b/.test(location.search)) document.body.classList.add('export-mode');
+  function fit(){
+    var s = getComputedStyle(document.body);
+    var avail = document.documentElement.clientWidth
+              - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight);
+    var f = Math.min(1, avail / 1200);
+    document.documentElement.style.setProperty('--fit', f.toFixed(4));
+  }
+  fit();
+  window.addEventListener('resize', fit);
+  window.addEventListener('orientationchange', fit);
+})();
+</script>
+
+<script>
+(function(){
+  var W = 1200, H = 630;   // og card size, CSS px
+  var SCALE = 2;           // supersample -> 2400 x 1260 export
+
+  var statusEl = document.getElementById('export-status');
+  var btnPng = document.getElementById('btn-png');
+  var say = function(msg){ statusEl.textContent = msg || ''; };
+
+  function bytesToBinary(bytes){
+    var out = '', chunk = 0x8000;
+    for (var i = 0; i < bytes.length; i += chunk){
+      out += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+    }
+    return out;
+  }
+
+  // The flyer thumbnail has to be inlined as a data-URI or the serialised
+  // SVG cannot reach it. Everything else is fonts (already @font-face) and
+  // plain markup.
+  function fetchAsDataUri(url){
+    return fetch(url).then(function(r){ return r.blob(); }).then(function(blob){
+      return new Promise(function(res){
+        var fr = new FileReader();
+        fr.onload = function(){ res(fr.result); };
+        fr.readAsDataURL(blob);
+      });
+    });
+  }
+
+  function cardSvg(scale, thumbDataUri){
+    var clone = document.getElementById('card').cloneNode(true);
+    clone.removeAttribute('id');
+    var img = clone.querySelector('.flyer-thumb img');
+    if (img && thumbDataUri) img.setAttribute('src', thumbDataUri);
+    var css = Array.prototype.map.call(document.querySelectorAll('style'), function(s){
+      return s.textContent;
+    }).join('\n');
+    var markup = new XMLSerializer().serializeToString(clone);
+    return '<svg xmlns="http://www.w3.org/2000/svg" width="' + (W * scale) + '" height="' + (H * scale) +
+             '" viewBox="0 0 ' + W + ' ' + H + '">' +
+             '<foreignObject x="0" y="0" width="' + W + '" height="' + H + '">' +
+               '<div xmlns="http://www.w3.org/1999/xhtml">' +
+                 '<style type="text/css"><![CDATA[' + css + ']]></style>' +
+                 markup +
+               '</div>' +
+             '</foreignObject>' +
+           '</svg>';
+  }
+
+  function renderCanvas(scale){
+    return fetchAsDataUri('assets/images/flyer.png').then(function(thumb){
+      return new Promise(function(resolve, reject){
+        var svg = cardSvg(scale, thumb);
+        var img = new Image();
+        img.onload = function(){
+          var c = document.createElement('canvas');
+          c.width = W * scale;
+          c.height = H * scale;
+          var ctx = c.getContext('2d');
+          ctx.fillStyle = '#F5F7F6';
+          ctx.fillRect(0, 0, c.width, c.height);
+          ctx.drawImage(img, 0, 0, c.width, c.height);
+          resolve(c);
+        };
+        img.onerror = function(){ reject(new Error('the card could not be rasterised')); };
+        img.src = 'data:image/svg+xml;base64,' +
+                  btoa(bytesToBinary(new TextEncoder().encode(svg)));
+      });
+    });
+  }
+
+  function download(blob, name){
+    var a = document.createElement('a');
+    var url = URL.createObjectURL(blob);
+    a.href = url;
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 10000);
+  }
+
+  btnPng.addEventListener('click', function(){
+    btnPng.disabled = true;
+    say('Rendering PNG…');
+    renderCanvas(SCALE).then(function(c){
+      return new Promise(function(res){
+        c.toBlob(function(blob){
+          download(blob, 'og-card.png');
+          res();
+        }, 'image/png');
+      });
+    }).then(function(){
+      say('PNG saved — replace assets/images/og-card.png');
+      setTimeout(function(){ say(''); }, 5000);
+    })['catch'](function(err){
+      say('Export failed: ' + err.message);
+      console.error(err);
+    }).then(function(){
+      btnPng.disabled = false;
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
