@@ -635,6 +635,144 @@ section[id] {
 }
 
 /* -----------------------------------------------------
+   Stats grid (future events / results page)
+------------------------------------------------------ */
+.stat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 36px;
+}
+
+.stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 26px 24px;
+    text-align: center;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
+}
+
+.stat-card:hover {
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+}
+
+.stat-card .stat-number {
+    font-family: var(--font-display);
+    font-size: 38px;
+    font-weight: 700;
+    color: var(--accent-strong);
+    line-height: 1.1;
+}
+
+.stat-card .stat-label {
+    font-size: 14px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+}
+
+@media (max-width: 767px) {
+    .stat-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 480px) {
+    .stat-grid { grid-template-columns: 1fr; }
+}
+
+/* -----------------------------------------------------
+   Institutions carousel (future events page)
+   CSS-only marquee: the track holds the list twice back-to-back and
+   scrolls exactly one half-width, so the loop point is seamless.
+------------------------------------------------------ */
+.institution-marquee {
+    margin-top: 36px;
+    overflow: hidden;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+
+.institution-track {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    width: max-content;
+    animation: institution-scroll 38s linear infinite;
+}
+
+.institution-marquee:hover .institution-track {
+    animation-play-state: paused;
+}
+
+@keyframes institution-scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+.institution-tile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 84px;
+    min-width: 130px;
+    padding: 16px 26px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    flex: none;
+    text-decoration: none !important;
+    transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.institution-tile:hover {
+    border-color: var(--border-strong);
+    box-shadow: var(--shadow-md);
+}
+
+.institution-tile img {
+    /* Fallback sizing for the moment before the runtime normalizer (see the
+       inline script at the bottom of future-events.html) measures each
+       logo's actual ink and overrides these with an exact px height/width. */
+    max-height: 44px;
+    max-width: 190px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    filter: grayscale(100%);
+    opacity: 0.75;
+    transition: filter 0.18s ease, opacity 0.18s ease;
+}
+
+.institution-tile:hover img {
+    filter: grayscale(0%);
+    opacity: 1;
+}
+
+.institution-tile.institution-tile-text {
+    font-family: var(--font-body);
+    font-size: 14.5px;
+    font-weight: 500;
+    color: var(--ink-soft);
+    white-space: nowrap;
+    text-align: center;
+    transition: color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.institution-tile.institution-tile-text:hover {
+    color: var(--accent-strong);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .institution-track {
+        animation: none;
+    }
+    .institution-marquee {
+        overflow-x: auto;
+    }
+}
+
+/* -----------------------------------------------------
    Schedule
 ------------------------------------------------------ */
 .schedule-table-wrap {
