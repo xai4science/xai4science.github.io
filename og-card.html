@@ -342,12 +342,12 @@ body.export-mode .export-bar{ display:none; }
     renderCanvas(SCALE).then(function(c){
       return new Promise(function(res){
         c.toBlob(function(blob){
-          download(blob, 'og-card.png');
+          download(blob, 'og-card-v2.png');
           res();
         }, 'image/png');
       });
     }).then(function(){
-      say('PNG saved — replace assets/images/og-card.png');
+      say('PNG saved — replace assets/images/og-card-v2.png');
       setTimeout(function(){ say(''); }, 5000);
     })['catch'](function(err){
       say('Export failed: ' + err.message);
