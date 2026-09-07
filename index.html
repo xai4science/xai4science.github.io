@@ -119,7 +119,7 @@
                       <li class="nav-item">
                         <a class="nav-link" href="#sponsors">Sponsors</a>
                       </li>
-                      <li class="nav-item">
+                      <li class="nav-item" id="nav-reviewers-item">
                         <a class="nav-link" href="#call-for-reviewers">Reviewers</a>
                       </li>
                       <li class="nav-item dropdown">
@@ -142,7 +142,7 @@
         </header><!-- /.top-area -->
 
         <!-- deadline-extension announcement start -->
-        <div class="announcement-bar" role="note">
+        <div class="announcement-bar" id="deadline-announcement-bar" role="note">
             <div class="container announcement-bar-inner">
                 <span class="announcement-bar-badge">Deadline extended</span>
                 <span class="announcement-bar-text">Submission deadline is now <strong>September 5, 2026, AoE</strong> <span class="announcement-bar-old">(was August 29)</span></span>
@@ -625,7 +625,7 @@
     <!-- Program Award Committee end -->
 
     <!-- Sponsors start -->
-    <section id="sponsors" class="sponsors section-fade-in section-band section-band-accent">
+    <section id="sponsors" class="sponsors section-fade-in section-band">
         <div class="container section-split">
             <div class="section-heading section-split-heading">
                 <span class="eyebrow">Support the workshop</span>
@@ -857,6 +857,9 @@
 
                 var heroText = document.getElementById('hero-countdown-text');
                 var navCta = document.getElementById('nav-submit-cta');
+                var announcementBar = document.getElementById('deadline-announcement-bar');
+                var callForReviewers = document.getElementById('call-for-reviewers');
+                var navReviewersItem = document.getElementById('nav-reviewers-item');
                 var submissionRow = document.querySelector('[data-deadline-label="Submission Deadline"]');
                 if (submissionRow) {
                     var submissionRemaining = new Date(submissionRow.getAttribute('data-deadline')).getTime() - now;
@@ -872,7 +875,39 @@
                     if (navCta) {
                         navCta.style.display = submissionClosed ? 'none' : '';
                     }
+                    // Once submissions close, the deadline-extension banner and the
+                    // call for reviewers (tied to the submission period) no longer
+                    // apply. Hidden via inline style rather than removed so this
+                    // markup/framework is ready to reuse for future editions.
+                    if (announcementBar) {
+                        announcementBar.style.display = submissionClosed ? 'none' : '';
+                    }
+                    if (callForReviewers) {
+                        callForReviewers.style.display = submissionClosed ? 'none' : '';
+                    }
+                    if (navReviewersItem) {
+                        navReviewersItem.style.display = submissionClosed ? 'none' : '';
+                    }
                 }
+
+                // Section backgrounds alternate by fixed classes rather than
+                // sibling position, so hiding a section can leave whichever
+                // section is now last still wearing its "there's more below"
+                // background. Any section can opt in to a different look for
+                // when it ends up last via data-band-default/data-band-last;
+                // re-derive that on every tick since visibility can change.
+                var bands = document.querySelectorAll('.section-band[data-band-last]');
+                var lastVisibleBand = null;
+                document.querySelectorAll('.section-band').forEach(function (band) {
+                    if (band.offsetParent !== null) {
+                        lastVisibleBand = band;
+                    }
+                });
+                bands.forEach(function (band) {
+                    var isLast = band === lastVisibleBand;
+                    band.classList.toggle(band.getAttribute('data-band-default'), !isLast);
+                    band.classList.toggle(band.getAttribute('data-band-last'), isLast);
+                });
             }
 
             tick();

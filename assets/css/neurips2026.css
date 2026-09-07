@@ -548,10 +548,14 @@ section[id] {
 }
 
 .section-band-accent-soft {
-    /* fades from Sponsors' own accent-tint down to white, so the seam between
-       the two reads as one tone easing off rather than a hard drop to white
-       and back */
-    background: linear-gradient(180deg, var(--accent-tint) 0%, var(--surface) 55%);
+    /* Used when this section ends up last before the (dark) footer. Fading to
+       white here was wrong: it left a flat white band that then hard-cut into
+       the footer's near-black background, a harder seam than the flat tint it
+       was meant to soften. Fade to the footer's own color instead so the
+       section genuinely eases into it. The tint holds through ~85% (past the
+       content and button) and only darkens in the trailing padding, so no
+       text ever sits against the darkening part of the gradient. */
+    background: linear-gradient(180deg, var(--accent-tint) 0%, var(--accent-tint) 85%, var(--ink) 100%);
 }
 
 /* Two-column layout for text-heavy sections (About, Submissions) so the
