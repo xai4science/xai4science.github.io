@@ -905,9 +905,12 @@ section[id] {
     width: 38%;
 }
 
-.dates-table-wrap .deadline-date-old,
-.dates-table-wrap .deadline-event-date {
-    white-space: nowrap;
+/* Dates wrap only after the year (non-breaking spaces in the markup),
+   so long entries fit on phones instead of being clipped. */
+@media (max-width: 576px) {
+    .dates-table-wrap .table td {
+        padding: 12px 14px;
+    }
 }
 
 .dates-table-wrap .table tbody tr:nth-of-type(odd) {
