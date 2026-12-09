@@ -694,6 +694,22 @@ section[id] {
     transform: translateY(-2px);
 }
 
+.speaker-card {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 20px;
+}
+
+.speaker-photo {
+    width: 88px;
+    height: 88px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid var(--border);
+}
+
 .speaker-card-index {
     font-family: var(--font-display);
     font-size: 13px;
@@ -804,6 +820,31 @@ section[id] {
     background: var(--signal-tint);
     color: var(--signal-text);
 }
+
+/* Session-type colours: invited = green (default), contributed = blue,
+   panel = gold, poster = rose, break = amber, opening = grey */
+.schedule-tag.is-contributed {
+    background: #e7eefa;
+    color: #1f4e8c;
+}
+
+.schedule-tag.is-panel {
+    background: #f5efd3;
+    color: #665200;
+}
+
+.schedule-tag.is-poster {
+    background: #fbe8ee;
+    color: #8c2348;
+}
+
+.schedule-tag.is-opening {
+    background: #eceff1;
+    color: var(--ink-soft);
+}
+
+.talk-title.is-contributed { color: #1f4e8c; }
+.talk-title.is-panel { color: #665200; }
 
 /* -----------------------------------------------------
    Call for submissions — accordion
@@ -1135,4 +1176,50 @@ section[id] {
     .people-grid .person-card { flex-basis: 150px; }
     .committee-grid { grid-template-columns: 1fr; }
     .hero-pill { font-size: 13px; padding: 7px 12px; }
+}
+
+.modal-body > .modal-header.text-center {
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+}
+
+.modal-speaker-photo {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 1px solid var(--border);
+    margin-bottom: 12px;
+}
+
+.modal-body > .modal-header.text-center h6,
+.modal-body > .modal-header.text-center p {
+    margin: 0;
+}
+
+.speaker-card .speaker-talk {
+    font-size: 16px;
+    line-height: 1.45;
+    font-weight: 600;
+    color: var(--accent-strong);
+    text-align: left;
+    margin: 8px 0 0;
+}
+
+.talk-title {
+    font-weight: 600;
+    color: var(--accent-strong);
+}
+
+.talk-title-tbd {
+    color: var(--ink-soft);
+    font-style: italic;
+    font-weight: 400;
+}
+
+.schedule-tag.schedule-tag-talk {
+    display: block;
+    width: fit-content;
+    margin-bottom: 6px;
 }
