@@ -684,7 +684,7 @@
                     </div>
                     <div class="modal-body text-left">
                         <p><b>Role:</b> Panelist</p>
-                        <p><b>Bio:</b> Mina Bjelogrlic is Head of Machine Learning in the Division of Medical Information Sciences at Geneva University Hospitals (HUG). Dr. Bjelogrlic joined HUG and the University of Geneva Faculty of Medicine to develop enablers for AI tools in medicine, with a focus on time-series models that leverage information from clinical text. Her recent work focuses on building explainable models for clinical practice and new metrics to quantitatively evaluate their performance.</p>
+                        <p><b>Bio:</b> Mina Bjelogrlic, PhD, leads the machine learning team at the Division of Medical Information Sciences (SIMED), Geneva University Hospitals and University of Geneva. Trained in electrical engineering and information theory at EPFL, with a PhD in computational electromagnetics, she now develops new evaluations that measure the impact of AI in clinical settings, to characterise and close the gap between model performance and benefit in care. Her focus covers co-designed transparency (XpliCAI) and explanations grounded in existing clinical and medical knowledge.</p>
                     </div>
                 </div>
             </div>
@@ -920,6 +920,30 @@
 
             sections.forEach(function (section) {
                 observer.observe(section);
+            });
+        });
+    </script>
+
+    <script>
+        // Mobile: close the collapsed nav menu after a link is chosen, or when
+        // tapping anywhere outside it. The "Past Events" toggle only opens its
+        // dropdown, so it is excluded.
+        document.addEventListener('DOMContentLoaded', function () {
+            var menu = document.getElementById('navbarScroll');
+            if (!menu || !window.bootstrap) return;
+
+            function closeMenu() {
+                if (menu.classList.contains('show')) {
+                    bootstrap.Collapse.getOrCreateInstance(menu, { toggle: false }).hide();
+                }
+            }
+
+            menu.querySelectorAll('.nav-link:not(.dropdown-toggle), .dropdown-item').forEach(function (link) {
+                link.addEventListener('click', closeMenu);
+            });
+
+            document.addEventListener('click', function (e) {
+                if (!e.target.closest('.navbar')) closeMenu();
             });
         });
     </script>
