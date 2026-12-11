@@ -128,6 +128,32 @@ h1 {
     line-height: 1;
 }
 
+.qr-section {
+    margin-top: 34px;
+    text-align: center;
+}
+
+.qr-section h2 {
+    margin: 0 0 12px;
+    color: var(--ink-soft);
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.qr-code {
+    display: block;
+    width: 176px;
+    height: 176px;
+    margin: 0 auto;
+    padding: 10px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
 .footer {
     margin-top: auto;
     padding-top: 52px;
